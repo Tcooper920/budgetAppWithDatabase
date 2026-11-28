@@ -324,7 +324,7 @@ function printExpensesToPage(result, incomeAmount) {
 					expenseAmount,
 				)}%)</span>
 			</p>
-			<p class="d-block mb-0 ps-0 ps-md-5 w-100 align-self-start">
+			<p class="d-block mb-0 ps-0 w-100 align-self-start">
 				<span class="fw-bold ${expenseCategory}">${expenseCategory}</span>
 			</p>
 			<div class="amount-paid-field-container row align-self-start me-2">
