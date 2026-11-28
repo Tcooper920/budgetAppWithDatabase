@@ -303,7 +303,7 @@ footer a:hover {
 
 .amount-paid-field-container {
 	width: 30rem;
-	max-width: 10rem;
+	max-width: 9rem;
 }
 
 .amount-paid-field-container .form-control {
