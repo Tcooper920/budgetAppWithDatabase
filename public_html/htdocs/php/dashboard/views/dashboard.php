@@ -67,22 +67,22 @@ require("../../../includes/header.php");
             <div class="container p-4 mt-2 mb-4 navy-blue-background rounded">
                 <div id="graph" class="progress container p-0">
                     <div id="fixed-spending-progress-bar" class="progress-bar light-blue-background" role="progressbar"
-                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Fixed spending amount">
+                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Fixed spending amount" data-category="fixed">
                     </div>
                     <div id="variable-spending-progress-bar" class="progress-bar purple-background" role="progressbar"
-                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Variable spending amount">
+                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Variable spending amount" data-category="variable">
                     </div>
                     <div id="debt-spending-progress-bar" class="progress-bar progress-bar-striped bg-danger"
                         role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
-                        aria-label="Debt spending amount"></div>
+                        aria-label="Debt spending amount" data-category="debt"></div>
                     <div id="savings-spending-progress-bar" class="progress-bar light-green-background"
                         role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
-                        aria-label="Savings spending amount">
+                        aria-label="Savings spending amount" data-category="savings">
                     </div>
                     <div id="fun-spending-progress-bar" class="progress-bar light-yellow-background" role="progressbar"
-                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Fun spending amount"></div>
+                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Fun spending amount" data-category="fun"></div>
                     <div id="other-spending-progress-bar" class="progress-bar light-gray-background" role="progressbar"
-                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Other spending amount">
+                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Other spending amount" data-category="other">
                     </div>
                 </div>
                 <div class="container fs-5 text mt-2 px-0" id="total-budget-amount-left"></div>
@@ -90,27 +90,27 @@ require("../../../includes/header.php");
             <div class="container px-0">
                 <div class="d-flex flex-wrap flex-lg-nowrap p-0 gap-3">
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-fixed navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-fixed navy-blue-background rounded" data-category="fixed">
                         <span id="fixed-spending-total"></span>
                     </p>
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-variable navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-variable navy-blue-background rounded" data-category="variable">
                         <span id="variable-spending-total"></span>
                     </p>
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-debt navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-debt navy-blue-background rounded" data-category="debt">
                         <span id="debt-spending-total"></span>
                     </p>
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-savings navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-savings navy-blue-background rounded" data-category="savings">
                         <span id="savings-spending-total"></span>
                     </p>
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-fun navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-fun navy-blue-background rounded" data-category="fun">
                         <span id="fun-spending-total"></span>
                     </p>
                     <p
-                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-other navy-blue-background rounded">
+                        class="flex-grow-1 flex-fill col-4 col-sm-4 ps-3 pe-2 py-3 mb-0 border-left-other navy-blue-background rounded" data-category="other">
                         <span id="other-spending-total"></span>
                     </p>
                 </div>

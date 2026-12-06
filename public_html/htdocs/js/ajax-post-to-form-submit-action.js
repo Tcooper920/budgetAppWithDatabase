@@ -314,7 +314,7 @@ function printExpensesToPage(result, incomeAmount) {
 		noExpensesMessage.classList.add("d-none");
 
 		containerForExpense.innerHTML = `
-		<form id="expense-id-${expenseItemId}" data-user-id="${userId}" class="container d-flex mb-3 p-3 pe-5 flex-column flex-md-row position-relative align-items-center bg-light rounded expense-entry-block">
+		<form id="expense-id-${expenseItemId}" data-user-id="${userId}" class="container d-flex mb-3 p-3 pe-5 flex-column flex-md-row position-relative align-items-center bg-light rounded expense-entry-block" data-category="${expenseCategory.toLowerCase()}">
 			<input type="hidden" name="expense_id" value="${expenseItemId}">
 			<input id="delete-expense-id-${expenseItemId}" type="hidden" name="expense_item_delete" value="">
 			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="name"><span class="fw-bold">${expenseItemName}</span></p>
@@ -414,3 +414,25 @@ function checkIfAmountSpentExceedsBudgetAmount() {
 
 	totalAmountSpentContainer.classList.toggle("exceeded-budget-amount", spent > budget);
 }
+
+// When cursor hovers over a bar in the bar graph, highlight all associated categories and expense items...
+document.addEventListener("mouseover", (e) => {
+	const highlightedElements = [...document.getElementsByClassName("highlight")];
+
+	highlightedElements.forEach((element) => {
+		element.classList.remove("highlight");
+	});
+
+	if (!e.target.classList.contains("progress-bar")) {
+		return;
+	}
+
+	if (e.target.classList.contains("progress-bar")) {
+		const selectedSpendingCategory = e.target.dataset.category;
+		const categoryElements = document.querySelectorAll(`[data-category="${selectedSpendingCategory}"]`);
+
+		categoryElements.forEach((element) => {
+			element.classList.add("highlight");
+		});
+	}
+});

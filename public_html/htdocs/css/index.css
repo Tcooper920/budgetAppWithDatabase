@@ -239,6 +239,24 @@ button.no-rounded-left {
 	font-weight: bold;
 }
 
+/* #graph > div:hover {
+	box-shadow: inset -.50px 0px 0px 3px #00FFFF;
+}
+
+.highlight {
+	outline: 2.5px dotted #00FFFF;
+}
+
+form.highlight {
+	outline: 2.5px dotted #00FFFF;
+	color: #176e6e;
+	filter: drop-shadow(0px 0px 3px var(--primary-color-dark));
+}
+
+.highlight .text-secondary {
+	color: #176e6e !important;
+} */
+
 /* Dynamically add this class to the "{amount left} to budget with" when the amount left is a negative number */
 .negative-balance-to-budget-with,
 .exceeded-budget-amount {
@@ -397,6 +415,27 @@ footer a:hover {
 }
 
 /* MEDIA QUERIES *******************************************************************************************/
+
+@media screen and (min-width: 500px) {
+	#graph > div:hover {
+		box-shadow: inset -.50px 0px 0px 3px #00FFFF;
+		outline: 0;
+	}
+
+	.highlight {
+		outline: 2.5px solid #00FFFF;
+	}
+
+	form.highlight {
+		outline: 2.5px solid #00FFFF;
+		color: #176e6e;
+		filter: drop-shadow(0px 0px 3px var(--primary-color-dark));
+	}
+
+	.highlight .text-secondary {
+		color: #176e6e !important;
+	}
+}
 
 @media screen and (min-width: 992px) {
 	.active-nav-link {
