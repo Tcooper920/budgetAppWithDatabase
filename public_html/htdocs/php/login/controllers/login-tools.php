@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Function to convert seconds into minutes and seconds...
-function convertSeconds($seconds)
+function convertSeconds(int $seconds): string
 {
     $minutes = floor($seconds / 60);
     $remainingSeconds = $seconds % 60;
