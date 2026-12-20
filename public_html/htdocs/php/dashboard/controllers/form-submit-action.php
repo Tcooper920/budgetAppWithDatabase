@@ -11,7 +11,7 @@ require('retrieve_income.php');
 require('retrieve-expenses.php');
 
 // Helper function to format numerical user inputs 
-function formatAndSanitizeNumericalInput($form_input_name_attribute)
+function formatAndSanitizeNumericalInput(string $form_input_name_attribute): int
 {
     $user_input = filter_input(INPUT_POST, $form_input_name_attribute, FILTER_SANITIZE_NUMBER_INT);
     $user_input = filter_var($user_input, FILTER_VALIDATE_INT);
