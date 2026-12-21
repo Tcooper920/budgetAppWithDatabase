@@ -317,15 +317,15 @@ function printExpensesToPage(result, incomeAmount) {
 		<form id="expense-id-${expenseItemId}" data-user-id="${userId}" class="container d-flex mb-3 p-3 pe-5 flex-column flex-md-row position-relative align-items-center bg-light rounded expense-entry-block" data-category="${expenseCategory.toLowerCase()}">
 			<input type="hidden" name="expense_id" value="${expenseItemId}">
 			<input id="delete-expense-id-${expenseItemId}" type="hidden" name="expense_item_delete" value="">
-			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="name"><span class="fw-bold">${expenseItemName}</span></p>
-			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="amount"><span class="fw-bold pe-1">$${expenseAmount}</span>
+			<p class="d-block mb-0 me-4 w-100 align-self-start" data-expense-item="name"><span class="fw-bold" title="${expenseItemName}">${expenseItemName}</span></p>
+			<p class="d-block mb-0 ps-0 w-100 align-self-start">
+				<span class="fw-bold ${expenseCategory}">${expenseCategory}</span>
+			</p>
+			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="amount" title="$${expenseAmount} allocated"><span class="fw-bold pe-1">$${expenseAmount}</span>
 				<span class="text-secondary d-lg-inline">(${findExpensePercentageRelativeToTotalBudgetIncomeAmount(
 					incomeAmount,
 					expenseAmount,
 				)}%)</span>
-			</p>
-			<p class="d-block mb-0 ps-0 w-100 align-self-start">
-				<span class="fw-bold ${expenseCategory}">${expenseCategory}</span>
 			</p>
 			<div class="amount-paid-field-container row align-self-start me-2">
 			<label class="col pe-0 px-md-0" for="data-expense-id-${expenseItemId}">Spent $</label>

@@ -239,24 +239,6 @@ button.no-rounded-left {
 	font-weight: bold;
 }
 
-/* #graph > div:hover {
-	box-shadow: inset -.50px 0px 0px 3px #00FFFF;
-}
-
-.highlight {
-	outline: 2.5px dotted #00FFFF;
-}
-
-form.highlight {
-	outline: 2.5px dotted #00FFFF;
-	color: #176e6e;
-	filter: drop-shadow(0px 0px 3px var(--primary-color-dark));
-}
-
-.highlight .text-secondary {
-	color: #176e6e !important;
-} */
-
 /* Dynamically add this class to the "{amount left} to budget with" when the amount left is a negative number */
 .negative-balance-to-budget-with,
 .exceeded-budget-amount {
@@ -405,6 +387,12 @@ footer a:hover {
 
 .footer-author-container {
 	background-color: rgb(35 35 35);
+}
+
+p[data-expense-item="name"] {
+	overflow: hidden;
+	text-wrap: nowrap;
+	text-overflow: ellipsis;
 }
 
 /* Google reCAPTCHA styling */
