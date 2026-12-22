@@ -13,7 +13,7 @@
 	--debt-spending: #dc3545;
 	--savings-spending: #83db87;
 	--fun-spending: #f1e57d;
-	--other-spending: lightgray;
+	--other-spending: #bcbcbc;
 	--white: white;
 	--darkest: #24273a;
 	--error-field-outlines: rgb(220, 53, 69);
@@ -245,58 +245,6 @@ button.no-rounded-left {
 	color: var(--negative-amount-to-budget-with);
 }
 
-/* Color block before spending type text in itemized list */
-.Fixed::before,
-.Variable::before,
-.Debt::before,
-.Savings::before,
-.Fun::before,
-.Other::before {
-	border-radius: 0.2rem;
-	margin-right: 0.5rem;
-}
-.Fixed::before {
-	content: "";
-	border-left: 1.2rem solid var(--fixed-spending);
-}
-.border-left-fixed {
-	border-left: 0.3rem solid var(--fixed-spending);
-}
-.Variable::before {
-	content: "";
-	border-left: 1.2rem solid rgb(177 68 177);
-}
-.border-left-variable {
-	border-left: 0.3rem solid rgb(177 68 177);
-}
-.Debt::before {
-	content: "";
-	border-left: 1.2rem solid var(--debt-spending);
-}
-.border-left-debt {
-	border-left: 0.3rem solid var(--debt-spending);
-}
-.Savings::before {
-	content: "";
-	border-left: 1.2rem solid var(--savings-spending);
-}
-.border-left-savings {
-	border-left: 0.3rem solid var(--savings-spending);
-}
-.Fun::before {
-	content: "";
-	border-left: 1.2rem solid var(--fun-spending);
-}
-.border-left-fun {
-	border-left: 0.3rem solid var(--fun-spending);
-}
-.Other::before {
-	content: "";
-	border-left: 1.2rem solid var(--other-spending);
-}
-.border-left-other {
-	border-left: 0.3rem solid var(--other-spending);
-}
 footer a:hover {
 	text-decoration: underline;
 }
@@ -317,6 +265,31 @@ footer a:hover {
 	transition: opacity 0.5s ease-in-out;
 }
 
+/* Category legend labels */
+.border-left-fixed {
+	border-left: 0.4rem solid var(--fixed-spending);
+}
+
+.border-left-variable {
+	border-left: 0.4rem solid var(--variable-spending);
+}
+
+.border-left-debt {
+	border-left: 0.4rem solid var(--debt-spending);
+}
+
+.border-left-savings {
+	border-left: 0.4rem solid var(--savings-spending);
+}
+
+.border-left-fun {
+	border-left: 0.4rem solid var(--fun-spending);
+}
+
+.border-left-other {
+	border-left: 0.4rem solid var(--other-spending);
+}
+
 /* Expense item */
 [id^="expense-id"] {
 	opacity: 1;
@@ -325,6 +298,31 @@ footer a:hover {
 		padding-top .2s ease-in-out,
 		padding-bottom .2s ease-in-out,
 		height .2s ease-in-out;
+}
+
+/* Expense item category colors (on mobile) */
+form[data-category="fixed"] {
+	border-left: .8rem solid var(--fixed-spending);
+}
+
+form[data-category="variable"] {
+	border-left: .8rem solid var(--variable-spending);
+}
+
+form[data-category="debt"] {
+	border-left: .8rem solid var(--debt-spending);
+}
+
+form[data-category="savings"] {
+	border-left: .8rem solid var(--savings-spending);
+}
+
+form[data-category="fun"] {
+	border-left: .8rem solid var(--fun-spending);
+}
+
+form[data-category="other"] {
+	border-left: .8rem solid var(--other-spending);
 }
 
 /* fade out class added by JS when user deletes an expense item */
@@ -422,6 +420,59 @@ p[data-expense-item="name"] {
 
 	.highlight .text-secondary {
 		color: #176e6e !important;
+	}
+}
+
+@media screen and (min-width: 768px) {
+	/* Adjust mobile category color borders */
+	form[data-category="fixed"], 
+	form[data-category="variable"],
+	form[data-category="debt"],
+	form[data-category="savings"],
+	form[data-category="fun"],
+	form[data-category="other"] {
+		border-width: .45rem;
+	}
+
+	/* Color block before spending type text in itemized list */
+	.Fixed::before,
+	.Variable::before,
+	.Debt::before,
+	.Savings::before,
+	.Fun::before,
+	.Other::before {
+		border-radius: 0.2rem;
+		margin-right: 0.5rem;
+	}
+
+	.Fixed::before {
+		content: "";
+		border-left: 1.2rem solid var(--fixed-spending);
+	}
+	
+	.Variable::before {
+		content: "";
+		border-left: 1.2rem solid var(--variable-spending);
+	}
+
+	.Debt::before {
+		content: "";
+		border-left: 1.2rem solid var(--debt-spending);
+	}
+
+	.Savings::before {
+		content: "";
+		border-left: 1.2rem solid var(--savings-spending);
+	}
+	
+	.Fun::before {
+		content: "";
+		border-left: 1.2rem solid var(--fun-spending);
+	}
+	
+	.Other::before {
+		content: "";
+		border-left: 1.2rem solid var(--other-spending);
 	}
 }
 
