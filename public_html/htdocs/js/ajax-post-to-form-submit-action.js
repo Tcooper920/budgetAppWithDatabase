@@ -318,7 +318,7 @@ function printExpensesToPage(result, incomeAmount) {
 			<input type="hidden" name="expense_id" value="${expenseItemId}">
 			<input id="delete-expense-id-${expenseItemId}" type="hidden" name="expense_item_delete" value="">
 			<p class="d-block mb-0 me-4 w-100 align-self-start" data-expense-item="name"><span class="fw-bold" title="${expenseItemName}">${expenseItemName}</span></p>
-			<p class="d-block mb-0 ps-0 w-100 align-self-start">
+			<p class="d-block mb-0 ps-0 w-100 align-self-start mt-3 mt-md-0">
 				<span class="fw-bold ${expenseCategory}">${expenseCategory}</span>
 			</p>
 			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="amount" title="$${expenseAmount} allocated"><span class="fw-bold pe-1">$${expenseAmount}</span>
