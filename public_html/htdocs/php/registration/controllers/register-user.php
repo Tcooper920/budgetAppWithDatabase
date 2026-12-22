@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // Securely regenerate the token
 
     # Function to verify emails...
-    function isValidEmail($email)
+    function isValidEmail(mixed $email): bool
     {
         return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
     }

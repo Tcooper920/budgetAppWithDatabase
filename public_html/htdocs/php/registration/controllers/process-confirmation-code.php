@@ -11,7 +11,7 @@ echo '<body class="dark-blue-background min-vh-100 d-flex flex-column">';
 require("../../../includes/navbar.php");
 
 // Function to convert seconds into minutes and seconds...
-function convertSeconds($seconds)
+function convertSeconds(int $seconds): string
 {
     $minutes = floor($seconds / 60);
     $remainingSeconds = $seconds % 60;
