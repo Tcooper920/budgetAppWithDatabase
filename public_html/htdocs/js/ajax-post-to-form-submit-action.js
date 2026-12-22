@@ -55,6 +55,9 @@ const expenseAmountField = document.getElementById("expense-amount");
 // Variable declaration for income expense form...
 const incomeExpenseForm = document.getElementById("income-expense-form");
 
+// Number formatter
+const numberFormatter = new Intl.NumberFormat();
+
 // On page load, fire AJAX to retrieve data...
 window.addEventListener("load", ajaxRequestToPhpForProcessing);
 
@@ -214,7 +217,7 @@ function saveSpentAmountsForEachExpenseItemField(e) {
 // Function to update bar graph and totals for each spending category...
 function updateBarGraph(result) {
 	const totalBudgetAmountLeft = document.getElementById("total-budget-amount-left");
-	totalBudgetAmountLeft.innerHTML = `<p class="mb-0"><strong class="me-1 fs-3">$${result["total_amount_left_to_budget_with"]}</strong> left to budget with.</p>`;
+	totalBudgetAmountLeft.innerHTML = `<p class="mb-0"><strong class="me-1 fs-3">$${formatNumberWithCommas(result["total_amount_left_to_budget_with"])}</strong> left to budget with.</p>`;
 
 	// If amount left for budget is negative, make number red...
 	result["total_amount_left_to_budget_with"] < 0
@@ -230,12 +233,12 @@ function updateBarGraph(result) {
 	adjustBarsInGraph(result, otherSpendingGraphBar, "other_percentage");
 
 	// Post total amounts for each spending type...
-	fixedSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Fixed:</h3> $${result["total_fixed_spending"]}<br>${result["fixed_percentage"]}%`;
-	variableSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Variable:</h3> $${result["total_variable_spending"]}<br>${result["variable_percentage"]}%`;
-	debtSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Debt:</h3> $${result["total_debt_spending"]}<br>${result["debt_percentage"]}%`;
-	savingsSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Savings:</h3> $${result["total_savings_spending"]}<br>${result["savings_percentage"]}%`;
-	funSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Fun:</h3> $${result["total_fun_spending"]}<br>${result["fun_percentage"]}%`;
-	otherSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Other:</h3> $${result["total_other_spending"]}<br>${result["other_percentage"]}%`;
+	fixedSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Fixed:</h3> $${formatNumberWithCommas(result["total_fixed_spending"])}<br>${result["fixed_percentage"]}%`;
+	variableSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Variable:</h3> $${formatNumberWithCommas(result["total_variable_spending"])}<br>${result["variable_percentage"]}%`;
+	debtSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Debt:</h3> $${formatNumberWithCommas(result["total_debt_spending"])}<br>${result["debt_percentage"]}%`;
+	savingsSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Savings:</h3> $${formatNumberWithCommas(result["total_savings_spending"])}<br>${result["savings_percentage"]}%`;
+	funSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Fun:</h3> $${formatNumberWithCommas(result["total_fun_spending"])}<br>${result["fun_percentage"]}%`;
+	otherSpendingTotal.innerHTML = `<h3 class="fs-5 fw-bold text-decoration-none">Other:</h3> $${formatNumberWithCommas(result["total_other_spending"])}<br>${result["other_percentage"]}%`;
 }
 
 // Function to adjust bars in bar chart for each spending type (adjust widths and attributes)...
@@ -321,7 +324,7 @@ function printExpensesToPage(result, incomeAmount) {
 			<p class="d-block mb-0 ps-0 w-100 align-self-start mt-3 mt-md-0">
 				<span class="fw-bold ${expenseCategory}">${expenseCategory}</span>
 			</p>
-			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="amount" title="$${expenseAmount} allocated"><span class="fw-bold pe-1">$${expenseAmount}</span>
+			<p class="d-block mb-0 w-100 align-self-start" data-expense-item="amount" title="$${formatNumberWithCommas(expenseAmount)} allocated"><span class="fw-bold pe-1">$${formatNumberWithCommas(expenseAmount)}</span>
 				<span class="text-secondary d-lg-inline">(${findExpensePercentageRelativeToTotalBudgetIncomeAmount(
 					incomeAmount,
 					expenseAmount,
@@ -352,13 +355,13 @@ function restrictFieldInput(e) {
 	e.target.value = value.replace(/^0+(?!$)/, "");
 }
 
-// At the end of the page, print the total amount spent (This adds up all the "Paid" fields within each expense item)
-// and the total budget amount...
+/* At the end of the page, print the total amount spent (This adds up all the "Paid" fields within each expense item)
+and the total budget amount... */
 function printTotalAmountPaidOffToPage(totalAmountPaidOff) {
 	// Print amount spent...
-	totalAmountPaid.innerText = totalAmountPaidOff;
+	totalAmountPaid.innerText = formatNumberWithCommas(totalAmountPaidOff);
 	// Print budget amount, or print "0" if empty...
-	totalBudgetAmount.innerText = incomeAmountField.value;
+	totalBudgetAmount.innerText = formatNumberWithCommas(incomeAmountField.value);
 	if (totalBudgetAmount.innerText == "") {
 		totalBudgetAmount.innerText = "0";
 	}
@@ -436,3 +439,8 @@ document.addEventListener("mouseover", (e) => {
 		});
 	}
 });
+
+// Function to format numbers using the thousands separator...
+function formatNumberWithCommas(number) {
+	return numberFormatter.format(number);
+}
