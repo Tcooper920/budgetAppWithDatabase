@@ -320,8 +320,8 @@ function printExpensesToPage(result, incomeAmount) {
 		<form id="expense-id-${expenseItemId}" data-user-id="${userId}" class="container d-flex mb-3 p-3 pe-5 flex-column flex-md-row position-relative align-items-center bg-light rounded expense-entry-block" data-category="${expenseCategory.toLowerCase()}">
 			<input type="hidden" name="expense_id" value="${expenseItemId}">
 			<input id="delete-expense-id-${expenseItemId}" type="hidden" name="expense_item_delete" value="">
-			<p class="row d-block mb-0 me-4 w-100 align-self-start align-self-md-center" data-expense-item="name">
-				<span class="col fw-bold pe-1" title="${expenseItemName}">${expenseItemName}</span>
+			<p class="d-flex mb-0 me-4 w-100 align-items-center align-self-start align-self-md-center" data-expense-item="name-container">
+				<span class="col fw-bold pe-1" title="${expenseItemName}" data-expense-item="name">${expenseItemName}</span>
 				<span class="col ${expenseCategory} category-label d-md-none">${expenseCategory}</span>
 			</p>
 			<p class="d-block mb-0 ps-0 w-100 align-self-start align-self-md-center mt-3 mt-md-0">
