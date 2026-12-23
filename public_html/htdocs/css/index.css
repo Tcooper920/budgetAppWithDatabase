@@ -509,3 +509,14 @@ p[data-expense-item="name"] {
 		content: "";
 	}
 }
+
+
+@media screen and (max-width: 767px) {
+	.category-label {
+		background: #e1e1e1;
+		padding: 0rem .5rem 0rem .5rem;
+		width: min-content;
+		border-radius: 9999px;
+		margin-bottom: .2rem;
+	}
+}
