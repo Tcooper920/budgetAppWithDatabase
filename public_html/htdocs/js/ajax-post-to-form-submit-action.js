@@ -320,24 +320,26 @@ function printExpensesToPage(result, incomeAmount) {
 		<form id="expense-id-${expenseItemId}" data-user-id="${userId}" class="container d-flex mb-3 p-3 pe-5 flex-column flex-md-row position-relative align-items-center bg-light rounded expense-entry-block" data-category="${expenseCategory.toLowerCase()}">
 			<input type="hidden" name="expense_id" value="${expenseItemId}">
 			<input id="delete-expense-id-${expenseItemId}" type="hidden" name="expense_item_delete" value="">
-			<p class="d-flex mb-0 me-4 w-100 align-items-center align-self-start align-self-md-center" data-expense-item="name-container">
-				<span class="col fw-bold pe-1" title="${expenseItemName}" data-expense-item="name">${expenseItemName}</span>
-				<span class="col ${expenseCategory} category-label d-md-none">${expenseCategory}</span>
+			<p class="d-flex col-12 col-md-3 mb-0 me-4 align-items-center align-self-start align-self-md-center" data-expense-item="name-container">
+				<span class="fw-bold pe-1" title="${expenseItemName}" data-expense-item="name">${expenseItemName}</span>
+				<span class="${expenseCategory} category-label d-md-none ms-auto">${expenseCategory}</span>
 			</p>
 			<p class="d-block mb-0 ps-0 w-100 align-self-start align-self-md-center mt-3 mt-md-0">
-				<span class="col ${expenseCategory} category-label d-none d-md-block">${expenseCategory}</span>
+				<span class="${expenseCategory} category-label d-none d-md-block">${expenseCategory}</span>
 			</p>
-			<p class="d-block mb-0 w-100 align-self-start align-self-md-center" data-expense-item="amount" title="$${formatNumberWithCommas(expenseAmount)} allocated"><span class="fw-bold pe-1 fs-5">$${formatNumberWithCommas(expenseAmount)}</span>
-				<span class="text-secondary">(${findExpensePercentageRelativeToTotalBudgetIncomeAmount(
-					incomeAmount,
-					expenseAmount,
-				)}%)</span>
-			</p>
-			<div class="amount-paid-field-container row align-self-start align-self-md-center me-2">
-			<label class="col pe-0 px-md-0" for="data-expense-id-${expenseItemId}">Spent $</label>
-			<input id="data-expense-id-${expenseItemId}" data-expense-id="${expenseItemId}" class="amount-paid-field form-control col pe-0 rounded" type="text" maxlength="9" name="amount_paid" min="0" placeholder="0" autocomplete="off" aria-label="Amount paid" value="${expenseAmountSpent}">
+			<div class="row col-12 col-md-6 mb-0 align-self-start align-self-md-center">
+				<p class="col-6 mb-0 align-self-start align-self-md-center" data-expense-item="amount" title="$${formatNumberWithCommas(expenseAmount)} allocated"><span class="fw-bold pe-1 fs-5">$${formatNumberWithCommas(expenseAmount)}</span>
+					<span class="text-secondary">(${findExpensePercentageRelativeToTotalBudgetIncomeAmount(
+						incomeAmount,
+						expenseAmount,
+					)}%)</span>
+				</p>
+				<div class="amount-paid-field-container row col-6 align-self-start align-self-md-center ms-auto pe-0">
+				<label class="col-5 col-sm-4 col-md-5 col-lg-4 pe-0 px-md-0 me-2 text-end" for="data-expense-id-${expenseItemId}">Spent $</label>
+				<input id="data-expense-id-${expenseItemId}" data-expense-id="${expenseItemId}" class="col me-0 me-md-4 me-lg-5 amount-paid-field form-control pe-0 rounded" type="text" maxlength="9" name="amount_paid" min="0" placeholder="0" autocomplete="off" aria-label="Amount paid" value="${expenseAmountSpent}">
+				</div>
 			</div>
-			<button type="submit" aria-label="Delete item" title="Delete this item" id="${expenseItemId}" class="remove-btn btn fw-bolder position-absolute px-3 py-0 mt-3 top-0 end-0">✕</button>
+			<button type="submit" aria-label="Delete item" title="Delete this item" id="${expenseItemId}" class="remove-btn btn fw-bolder position-absolute px-3 py-0 end-0">✕</button>
 			<input type="hidden" name="csrf_token" value="${csrfToken}" class="form-control m-2 ms-0 p-2 ps-4 fs-5 rounded d-none">
 		</form>`;
 		expenseListContainer.append(containerForExpense);
