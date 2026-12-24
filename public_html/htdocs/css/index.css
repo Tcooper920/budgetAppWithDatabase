@@ -249,11 +249,6 @@ footer a:hover {
 	text-decoration: underline;
 }
 
-.amount-paid-field-container {
-	width: 30rem;
-	max-width: 9rem;
-}
-
 .amount-paid-field-container .form-control {
 	padding-top: 0;
 	padding-bottom: 0;
@@ -325,6 +320,11 @@ form[data-category="other"] {
 	border-left: .8rem solid var(--other-spending);
 }
 
+p[data-expense-item="amount"] {
+	overflow-y: auto;
+	overflow-x: auto;
+}
+
 /* fade out class added by JS when user deletes an expense item */
 .fade-out {
 	padding-top: 0 !important;
@@ -383,14 +383,15 @@ form[data-category="other"] {
 	animation: bar-graph-slide-in 0.5s;
 }
 
-.footer-author-container {
-	background-color: rgb(35 35 35);
-}
-
-p[data-expense-item="name"] {
+p[data-expense-item="name-container"] {
 	overflow: hidden;
 	text-wrap: nowrap;
 	text-overflow: ellipsis;
+}
+
+span[data-expense-item="name"] {
+	overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Google reCAPTCHA styling */
@@ -398,6 +399,10 @@ p[data-expense-item="name"] {
 	justify-content: center;
 	align-items: center;
 	display: flex;
+}
+
+.footer-author-container {
+	background-color: rgb(35 35 35);
 }
 
 /* MEDIA QUERIES *******************************************************************************************/
@@ -505,7 +510,42 @@ p[data-expense-item="name"] {
 		justify-content: center;
 		align-items: center;
 	}
+	
 	.circle-numbers::after {
 		content: "";
+	}
+}
+
+@media screen and (max-width: 767px) {
+	.category-label {
+		border: 1.5px solid #e1e1e1;
+		padding: 0rem .5rem 0rem .5rem;
+		width: min-content;
+		border-radius: 9999px;
+	}
+	
+	.category-label.Fixed {
+		color: #097dd8;
+		max-width: fit-content;
+	}
+
+	.category-label.Variable {
+		color: #b139b1;
+		max-width: fit-content;
+	}
+
+	.category-label.Debt {
+		color: #be2c3a;
+		max-width: fit-content;
+	}
+
+	.category-label.Savings {
+		color: #508b53;
+		max-width: fit-content;
+	}
+
+	.category-label.Fun {
+		color: #aea241;
+		max-width: fit-content;
 	}
 }
