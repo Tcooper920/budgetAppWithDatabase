@@ -328,14 +328,14 @@ function printExpensesToPage(result, incomeAmount) {
 				<span class="${expenseCategory} category-label d-none d-md-block">${expenseCategory}</span>
 			</p>
 			<div class="row col-12 col-md-6 mb-0 align-self-start align-self-md-center">
-				<p class="col-6 mb-0 align-self-start align-self-md-center" data-expense-item="amount" title="$${formatNumberWithCommas(expenseAmount)} allocated"><span class="fw-bold pe-1 fs-5">$${formatNumberWithCommas(expenseAmount)}</span>
+				<p class="col-6 mb-0 align-self-start align-self-md-center pe-0 pe-md-1" data-expense-item="amount" title="$${formatNumberWithCommas(expenseAmount)} allocated"><span class="fw-bold pe-1 fs-5">$${formatNumberWithCommas(expenseAmount)}</span>
 					<span class="text-secondary">(${findExpensePercentageRelativeToTotalBudgetIncomeAmount(
 						incomeAmount,
 						expenseAmount,
 					)}%)</span>
 				</p>
 				<div class="amount-paid-field-container row col-6 align-self-start align-self-md-center ms-auto pe-0">
-				<label class="col-5 col-sm-4 col-md-5 col-lg-4 pe-0 px-md-0 me-2 text-end" for="data-expense-id-${expenseItemId}">Spent $</label>
+				<label class="col-7 col-md-5 col-sm-4 col-md-5 col-lg-4 pe-0 px-md-0 me-2 text-end" for="data-expense-id-${expenseItemId}">Spent $</label>
 				<input id="data-expense-id-${expenseItemId}" data-expense-id="${expenseItemId}" class="col me-0 me-md-4 me-lg-5 amount-paid-field form-control pe-0 rounded" type="text" maxlength="9" name="amount_paid" min="0" placeholder="0" autocomplete="off" aria-label="Amount paid" value="${expenseAmountSpent}">
 				</div>
 			</div>
