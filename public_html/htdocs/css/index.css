@@ -424,12 +424,9 @@ span[data-expense-item="name"] {
 
 	form.highlight {
 		outline: 2.5px solid #00FFFF;
-		color: #176e6e;
 		filter: drop-shadow(0px 0px 3px var(--primary-color-dark));
-	}
-
-	.highlight .text-secondary {
-		color: #176e6e !important;
+		scale: 1.05;
+		transition: scale .5s ease-in-out;
 	}
 }
 
