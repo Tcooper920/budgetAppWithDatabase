@@ -366,12 +366,13 @@ function printTotalAmountPaidOffToPage(totalAmountPaidOff) {
 	// Print amount spent...
 	totalAmountPaid.innerText = formatNumberWithCommas(totalAmountPaidOff);
 	// Print budget amount, or print "0" if empty...
+	const incomeAmount = incomeAmountField.value;
 	totalBudgetAmount.innerText = formatNumberWithCommas(incomeAmountField.value);
 	if (totalBudgetAmount.innerText == "") {
 		totalBudgetAmount.innerText = "0";
 	}
 
-	checkIfAmountSpentExceedsBudgetAmount();
+	checkIfAmountSpentExceedsBudgetAmount(totalAmountPaidOff, incomeAmount);
 }
 
 // Function to clear expense fields after each submission...
@@ -416,11 +417,8 @@ function displayBudgetAnalytics() {
 	budgetAnalyticsContainer.classList.toggle("invisible", !isVisible);
 }
 
-function checkIfAmountSpentExceedsBudgetAmount() {
-	let budget = parseInt(budgetAmountField.value);
-	let spent = parseInt(totalAmountPaid.innerText);
-
-	totalAmountSpentContainer.classList.toggle("exceeded-budget-amount", spent > budget);
+function checkIfAmountSpentExceedsBudgetAmount(totalAmountPaidOff, incomeAmount) {
+	totalAmountSpentContainer.classList.toggle("exceeded-budget-amount", totalAmountPaidOff > incomeAmount);
 }
 
 // When cursor hovers over a bar in the bar graph, highlight all associated categories and expense items...
