@@ -171,6 +171,11 @@ button.no-rounded-left {
 	background-color: transparent;
 	border-color: transparent;
 }
+.remove-btn.btn:active {
+    color: white;
+	background: var(--error-dark);
+    border: 1px solid var(--error-dark);
+}
 /* Warning buttons */
 .btn.warning {
 	background-color: var(--error-field-outlines);
