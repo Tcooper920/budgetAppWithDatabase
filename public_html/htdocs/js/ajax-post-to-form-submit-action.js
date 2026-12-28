@@ -339,7 +339,7 @@ function printExpensesToPage(result, incomeAmount) {
 				<input id="data-expense-id-${expenseItemId}" data-expense-id="${expenseItemId}" class="col me-0 me-md-4 me-lg-5 amount-paid-field form-control pe-0 rounded" type="text" maxlength="9" name="amount_paid" min="0" placeholder="0" autocomplete="off" aria-label="Amount paid" value="${expenseAmountSpent}">
 				</div>
 			</div>
-			<button type="submit" aria-label="Delete item" title="Delete this item" id="${expenseItemId}" class="remove-btn btn fw-bolder position-absolute px-3 py-0 end-0">✕</button>
+			<button type="submit" aria-label="Delete item" title="Delete this item" id="${expenseItemId}" class="remove-btn btn fw-bolder position-absolute py-0 px-sm-3 py-md-3 end-0">✕</button>
 			<input type="hidden" name="csrf_token" value="${csrfToken}" class="form-control m-2 ms-0 p-2 ps-4 fs-5 rounded d-none">
 		</form>`;
 		expenseListContainer.append(containerForExpense);
