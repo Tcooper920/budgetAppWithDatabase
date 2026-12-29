@@ -11,16 +11,13 @@ if (!isset($_SESSION['user_id'])) {
 
 require("../controllers/form-submit-action.php");
 require("../../../includes/header.php");
-
 ?>
 
 <body class="white min-vh-100 gradient-background">
-
     <?php require("../../../includes/navbar.php"); ?>
-
     <main class="p-3 pb-5">
         <?php echo "<div class='container px-0'>
-                <p class='mb-0 mt-3 fs-4' data-user-id='{$_SESSION['user_id']}'>Welcome, {$_SESSION['first_name']} {$_SESSION['last_name']}</p>
+                <p class='mb-0 mt-3 fs-4' data-user-id='{$_SESSION['user_id']}'><span id='current-time'></span>, {$_SESSION['first_name']} {$_SESSION['last_name']}</p>
                 <hr class='mb-5'>
             </div>"; ?>
         <div class="container px-0">
@@ -137,6 +134,7 @@ require("../../../includes/header.php");
     ?>
 
     <script src="../../../js/ajax-post-to-form-submit-action.js"></script>
+    <script src='../../../js/get-current-time.js'></script>
 </body>
 
 </html>
