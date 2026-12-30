@@ -410,6 +410,21 @@ span[data-expense-item="name"] {
 	background-color: rgb(35 35 35);
 }
 
+/* Clear button ("X") in text fields */
+.clear-field-btn {
+	font-size: 1rem;
+	position: absolute;
+    display: flex;
+	width: 1.5rem;
+	height: 1.5rem;
+    align-items: center;
+	right: 1rem;
+	align-self: center;
+	padding: 0;
+	border: 0;
+	background: rgb(242 242 242);
+}
+
 /* MEDIA QUERIES *******************************************************************************************/
 
 @media screen and (min-width: 500px) {
@@ -551,3 +566,4 @@ span[data-expense-item="name"] {
 		max-width: fit-content;
 	}
 }
+
