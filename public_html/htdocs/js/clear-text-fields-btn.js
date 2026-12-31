@@ -1,8 +1,13 @@
 // Function for "X" button used to clear text fields
 document.addEventListener("click", (event) => {
-	if (!event.target.closest(".clear-field-btn")) {
+	const clearButton = event.target.closest(".clear-field-btn");
+	if (!clearButton) {
 		return;
 	}
-	const inputFieldToClear = event.target.closest(".clear-field-btn").previousElementSibling;
+	const inputFieldToClear = clearButton.previousElementSibling;
+	if (!inputFieldToClear) {
+		return;
+	}
 	inputFieldToClear.value = "";
+	inputFieldToClear.focus();
 });
