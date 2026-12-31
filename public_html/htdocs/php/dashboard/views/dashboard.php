@@ -28,18 +28,21 @@ require("../../../includes/header.php");
             <div id="enter-income-form" class="container fs-5 d-flex flex-column p-4 my-3 bg-light rounded dark-blue">
                 <label>
                     Enter your budget amount:
-                    <div class="d-flex position-relative"><input id="budget-amount-field" class="form-control m-2 ms-0 p-2 ps-3 fs-5 rounded"
+                    <div class="d-flex position-relative"><input id="budget-amount-field" class="form-control m-2 ms-0 p-2 ps-3 pe-25 fs-5 rounded"
                             maxlength="9" type="text" step="1" name="total_income" placeholder="$0" aria-label="Total Budget Amount"
                             value="<?php echo htmlspecialchars($current_income, ENT_QUOTES, 'UTF-8'); ?>">
-                        <button type="submit" class="clear-field-btn d-flex justify-content-center rounded-circle"><i class="bi bi-x"></i></button>
+                        <button type="submit" class="clear-field-btn d-flex justify-content-center rounded-circle" aria-label="Clear field"><i class="bi bi-x"></i></button>
                     </div>
                 </label>
             </div>
             <div id="add-expense-container" class="container fs-5 d-flex flex-column p-4 my-3 bg-light rounded darkest">
                 <label for="expense" class="d-flex">Add an expense:</label>
                 <div class="d-flex flex-column flex-md-row">
-                    <input id="expense" class="form-control m-2 ms-0 expense-name p-2 ps-3 fs-5 rounded"
-                        type="text" name="expense_name" placeholder="Expense Name" aria-label="Expense Name">
+                    <div class="d-flex w-100 position-relative">
+                        <input id="expense" class="form-control m-2 ms-0 expense-name p-2 ps-3 pe-25 fs-5 rounded"
+                            type="text" name="expense_name" placeholder="Expense Name" aria-label="Expense Name">
+                        <button type="submit" class="clear-field-btn d-flex justify-content-center rounded-circle" aria-label="Clear field"><i class="bi bi-x"></i></button>
+                    </div>
                     <input id="expense-amount" class="form-control m-2 ms-0 expense-amount p-2 ps-3 fs-5 rounded"
                         type="number" step="1" name="expense_amount" placeholder="$0" aria-label="Expense Amount">
                     <select class="form-select m-2 mx-0 expense-type  p-2 ps-3 fs-5 rounded cursor-pointer"
@@ -137,6 +140,7 @@ require("../../../includes/header.php");
 
     <script src="../../../js/ajax-post-to-form-submit-action.js"></script>
     <script src='../../../js/get-current-time.js'></script>
+    <script src="../../../js/clear-text-fields-btn.js" defer></script>
 </body>
 
 </html>
