@@ -405,15 +405,13 @@ function findExpensePercentageRelativeToTotalBudgetIncomeAmount(totalIncomeAmoun
 
 // Function to display "Add an expense" form and budget analytics if the user's income field is not set to "0" or empty...
 function displayBudgetAnalytics() {
-	const incomeAmountValue = parseInt(incomeAmountField.value); // Convert string to integer
-	const isVisible = incomeAmountValue !== 0 && incomeAmountValue !== "";
+	const incomeAmountValue = incomeAmountField.value; // Convert string to integer
+	const isVisible = Number(incomeAmountValue) !== 0 && incomeAmountValue !== "";
 
 	// Toggle "Add an expense" form...
-	addAnExpenseFormField.classList.toggle("visible", isVisible);
 	addAnExpenseFormField.classList.toggle("invisible", !isVisible);
 
 	// Toggle analytics visibility...
-	budgetAnalyticsContainer.classList.toggle("visible", isVisible);
 	budgetAnalyticsContainer.classList.toggle("invisible", !isVisible);
 }
 
@@ -447,3 +445,12 @@ document.addEventListener("mouseover", (e) => {
 function formatNumberWithCommas(number) {
 	return numberFormatter.format(number);
 }
+
+// Function for "X" button used to clear text fields
+document.addEventListener("click", (event) => {
+	if (!event.target.closest(".clear-field-btn")) {
+		return;
+	}
+	const inputFieldToClear = event.target.closest(".clear-field-btn").previousElementSibling;
+	inputFieldToClear.value = "";
+});

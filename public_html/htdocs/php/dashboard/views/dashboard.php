@@ -28,9 +28,11 @@ require("../../../includes/header.php");
             <div id="enter-income-form" class="container fs-5 d-flex flex-column p-4 my-3 bg-light rounded dark-blue">
                 <label>
                     Enter your budget amount:
-                    <input id="budget-amount-field" class="form-control m-2 ms-0 p-2 ps-3 fs-5 rounded"
-                        maxlength="9" type="text" step="1" name="total_income" placeholder="$0" aria-label="Total Budget Amount"
-                        value="<?php echo htmlspecialchars($current_income, ENT_QUOTES, 'UTF-8'); ?>">
+                    <div class="d-flex position-relative"><input id="budget-amount-field" class="form-control m-2 ms-0 p-2 ps-3 fs-5 rounded"
+                            maxlength="9" type="text" step="1" name="total_income" placeholder="$0" aria-label="Total Budget Amount"
+                            value="<?php echo htmlspecialchars($current_income, ENT_QUOTES, 'UTF-8'); ?>">
+                        <button type="submit" class="clear-field-btn d-flex justify-content-center rounded-circle"><i class="bi bi-x"></i></button>
+                    </div>
                 </label>
             </div>
             <div id="add-expense-container" class="container fs-5 d-flex flex-column p-4 my-3 bg-light rounded darkest">
