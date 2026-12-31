@@ -49,16 +49,19 @@ require("../../../includes/header.php");
                 Email Address:
                 <?php if (isset($errors['emailError']))
                     echo '<br><p class="error-msg text-danger mb-0">' . $errors['emailError'] . '</p>' ?>
-                <input type="text" name="email" autocomplete="on" value="<?php if (isset($_POST['email']))
-                                                                                echo htmlspecialchars($_POST["email"]); ?>"
-                    class="form-control m-2 ms-0 p-2 ps-4 fs-5 rounded-pill">
+                <div class="d-flex position-relative"><input type="text" name="email" autocomplete="on" value="<?php if (isset($_POST['email']))
+                                                                                                                    echo htmlspecialchars($_POST["email"]); ?>"
+                        class="form-control m-2 ms-0 p-2 ps-4 pe-25 fs-5 rounded-pill">
+                    <button type="button" class="clear-field-btn d-flex justify-content-center rounded-circle" aria-label="Clear field"><i class="bi bi-x"></i></button>
+                </div>
             </label>
             <label class="w-100 mt-2">
                 Password:
                 <?php if (isset($errors['passwordError']))
                     echo '<br><p class="error-msg text-danger mb-0">' . $errors['passwordError'] . '</p>' ?>
-                <div class="d-flex"><input id="password" type="password" name="pass" autocomplete="off" value="<?php if (isset($_POST['pass']))
-                                                                                                                    echo htmlspecialchars($_POST["pass"]); ?>"
+                <div class="d-flex">
+                    <input id="password" type="password" name="pass" autocomplete="off" value="<?php if (isset($_POST['pass']))
+                                                                                                    echo htmlspecialchars($_POST["pass"]); ?>"
                         class="form-control m-2 mx-0 p-2 ps-4 fs-5 rounded-pill border-end-0 no-rounded-right input">
                     <button class="btn bg-white my-2 rounded-pill no-rounded-left input form-field-border-style"
                         type="button" id="togglePassword">
@@ -97,6 +100,7 @@ require("../../../includes/header.php");
     <script src="../../../js/preserve-scroll-position-onload.js"></script>
     <script src="../../../js/show-hide-password.js"></script>
     <script src="../../../js/verify-recaptcha-response.js"></script>
+    <script src="../../../js/clear-text-fields-btn.js" defer></script>
 </body>
 
 </html>

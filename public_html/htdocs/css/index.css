@@ -425,6 +425,11 @@ span[data-expense-item="name"] {
 	background: rgb(242 242 242);
 }
 
+/* Custom padding (w/ Bootstrap override) */
+.pe-25 {
+	padding-right: 2.5rem !important;
+}
+
 /* MEDIA QUERIES *******************************************************************************************/
 
 @media screen and (min-width: 500px) {
